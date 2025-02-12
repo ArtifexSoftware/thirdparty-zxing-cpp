@@ -17,8 +17,10 @@
 namespace ZXing {
 
 // TODO: c++20 has char8_t
+#ifndef ZXING_HAS_CHAR8
 #if __cplusplus <= 201703L
 using char8_t = uint8_t;
+#endif
 #endif
 using utf8_t = std::basic_string_view<char8_t>;
 

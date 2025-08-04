@@ -465,7 +465,7 @@ std::string WriteBarcodeToUtf8(const Barcode& barcode, [[maybe_unused]] const Wr
 	if (!iv.data())
 		return {};
 
-	constexpr auto map = std::array{" ", "▀", "▄", "█"};
+	constexpr auto map = std::array{" ", "\xe2\x96\x80", "\xe2\x96\x84", "\xe2\x96\x88"};
 	std::ostringstream res;
 	bool inverted = false; // TODO: take from WriterOptions
 

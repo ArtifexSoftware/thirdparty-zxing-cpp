@@ -224,7 +224,7 @@ std::string Price(const std::string& ean5AddOn)
 	std::string currency;
 	switch (ean5AddOn.front()) {
 	case '0': [[fallthrough]];
-	case '1': currency = "GBP £"; break; // UK
+	case '1': currency = "GBP \xc2\xa3"; break; // UK
 	case '3': currency = "AUD $"; break; // AUS
 	case '4': currency = "NZD $"; break; // NZ
 	case '5': currency = "USD $"; break; // US

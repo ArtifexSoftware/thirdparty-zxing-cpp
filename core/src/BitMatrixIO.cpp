@@ -33,7 +33,7 @@ std::string ToString(const BitMatrix& matrix, char one, char zero, bool addSpace
 
 std::string ToString(const BitMatrix& matrix, bool inverted)
 {
-	constexpr auto map = std::array{" ", "▀", "▄", "█"};
+	constexpr auto map = std::array{" ", "\xe2\x96\x80", "\xe2\x96\x84", "\xe2\x96\x88"};
 	std::string res;
 
 	for (int y = 0; y < matrix.height(); y += 2) {

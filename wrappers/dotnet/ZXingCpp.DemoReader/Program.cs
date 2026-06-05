@@ -15,7 +15,7 @@ public static class MagickImageBarcodeReader
 		if (img.DetermineBitDepth() < 8)
 			img.SetBitDepth(8);
 		var bytes = img.ToByteArray(MagickFormat.Gray);
-		var iv = new ImageView(bytes, img.Width, img.Height, ImageFormat.Lum);
+		var iv = new ImageView(bytes, (int)img.Width, (int)img.Height, ImageFormat.Lum);
 		return BarcodeReader.Read(iv, opts);
 	}
 
@@ -64,9 +64,11 @@ public class Program
 		};
 
 		if (args.Length >= 2)
-			readBarcodes.Formats = Barcode.FormatsFromString(args[1]);
+			readBarcodes.Formats = BarcodeFormats.Parse(args[1]);
+		else 
+			readBarcodes.Formats = BarcodeFormat.AllReadable;
 
 		foreach (var b in readBarcodes.From(img))
-			Console.WriteLine($"{b.Format} ({b.ContentType}): {b.Text} / [{string.Join(", ", b.Bytes)}] {b.ErrorMsg}");
+			Console.WriteLine($"{b.Format} ({b.Symbology} / {b.ContentType}): {b.Text} / [{string.Join(", ", b.Bytes)}] {b.ErrorMsg}");
 	}
 }
